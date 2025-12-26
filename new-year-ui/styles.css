@@ -1,0 +1,439 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', 'Microsoft YaHei', sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+    background: #000;
+    color: #fff;
+    position: relative;
+}
+
+/* 背景渐变动画 */
+.background-gradient {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg,
+        #ff0080, #ff8c00, #40e0d0, #9400d3, #ff1493, #00ced1);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    opacity: 0.3;
+    z-index: 0;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Canvas层 */
+#particleCanvas,
+#fireworksCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+#fireworksCanvas {
+    z-index: 10;
+}
+
+/* 主容器 */
+.container {
+    position: relative;
+    z-index: 5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* 灯笼装饰 */
+.lanterns {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 200px;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.lantern {
+    position: absolute;
+    top: 20px;
+    width: 60px;
+    height: 80px;
+    animation: swing 3s ease-in-out infinite;
+}
+
+.lantern-left {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.lantern-right {
+    right: 10%;
+    animation-delay: 1.5s;
+}
+
+.lantern-body {
+    width: 100%;
+    height: 70%;
+    background: linear-gradient(to bottom, #ff0000, #cc0000);
+    border-radius: 50% 50% 45% 45%;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.8),
+                inset 0 0 10px rgba(255, 100, 0, 0.5);
+    position: relative;
+}
+
+.lantern-body::before {
+    content: '福';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #ffd700;
+    font-size: 24px;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+}
+
+.lantern-bottom {
+    width: 40%;
+    height: 30%;
+    background: linear-gradient(to bottom, #ffd700, #ffaa00);
+    margin: 0 auto;
+    border-radius: 0 0 50% 50%;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+}
+
+@keyframes swing {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
+/* 标题区域 */
+.header-section {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.main-title {
+    font-size: 5rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.main-title .char {
+    display: inline-block;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+.main-title .char:nth-child(1) { animation-delay: 0s; }
+.main-title .char:nth-child(2) { animation-delay: 0.2s; }
+.main-title .char:nth-child(3) { animation-delay: 0.4s; }
+.main-title .char:nth-child(4) { animation-delay: 0.6s; }
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-20px) scale(1.1);
+    }
+}
+
+/* 发光文字效果 */
+.glow-text {
+    color: #fff;
+    text-shadow:
+        0 0 10px #fff,
+        0 0 20px #fff,
+        0 0 30px #ff00de,
+        0 0 40px #ff00de,
+        0 0 50px #ff00de,
+        0 0 60px #ff00de,
+        0 0 70px #ff00de;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        text-shadow:
+            0 0 10px #fff,
+            0 0 20px #fff,
+            0 0 30px #ff00de,
+            0 0 40px #ff00de;
+    }
+    to {
+        text-shadow:
+            0 0 20px #fff,
+            0 0 30px #ff4da6,
+            0 0 40px #ff4da6,
+            0 0 50px #ff4da6,
+            0 0 60px #ff4da6;
+    }
+}
+
+/* 彩虹文字效果 */
+.rainbow-text {
+    font-size: 2rem;
+    background: linear-gradient(to right,
+        #ff0080, #ff8c00, #40e0d0, #9400d3, #ff1493);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: rainbow 3s linear infinite;
+    background-size: 200% 100%;
+}
+
+@keyframes rainbow {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+/* 倒计时区域 */
+.countdown-section {
+    margin: 40px 0;
+}
+
+.countdown-container {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+.countdown-item {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    border-radius: 15px;
+    min-width: 100px;
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.5);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.countdown-value {
+    font-size: 3rem;
+    font-weight: bold;
+    background: linear-gradient(45deg, #ffd700, #ff69b4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.countdown-label {
+    font-size: 1rem;
+    color: #fff;
+    margin-top: 5px;
+    opacity: 0.9;
+}
+
+.countdown-separator {
+    font-size: 3rem;
+    color: #ffd700;
+    animation: blink 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(255, 0, 255, 0.5);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 40px rgba(255, 0, 255, 0.8);
+    }
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* 祝福卡片区域 */
+.blessing-section {
+    display: flex;
+    gap: 30px;
+    margin: 40px 0;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.blessing-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    min-width: 150px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    animation: float 3s ease-in-out infinite;
+}
+
+.blessing-card:nth-child(1) { animation-delay: 0s; }
+.blessing-card:nth-child(2) { animation-delay: 0.5s; }
+.blessing-card:nth-child(3) { animation-delay: 1s; }
+.blessing-card:nth-child(4) { animation-delay: 1.5s; }
+
+.blessing-card:hover {
+    transform: translateY(-10px) scale(1.1);
+    box-shadow: 0 10px 40px rgba(255, 215, 0, 0.6);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.blessing-icon {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    animation: rotate 4s linear infinite;
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.blessing-text {
+    font-size: 1.2rem;
+    color: #ffd700;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+}
+
+/* 按钮区域 */
+.button-section {
+    margin-top: 40px;
+}
+
+.firework-button {
+    padding: 20px 50px;
+    font-size: 1.5rem;
+    background: linear-gradient(45deg, #ff0080, #ff8c00);
+    border: none;
+    border-radius: 50px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255, 0, 128, 0.6);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.firework-button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.firework-button:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.firework-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 40px rgba(255, 0, 128, 1);
+}
+
+.firework-button span {
+    position: relative;
+    z-index: 1;
+}
+
+/* 飘落元素 */
+.falling-elements {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.falling-element {
+    position: absolute;
+    font-size: 2rem;
+    animation: fall linear;
+    opacity: 0.8;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 3rem;
+    }
+
+    .subtitle {
+        font-size: 1.5rem;
+    }
+
+    .countdown-item {
+        min-width: 70px;
+        padding: 15px;
+    }
+
+    .countdown-value {
+        font-size: 2rem;
+    }
+
+    .blessing-section {
+        gap: 15px;
+    }
+
+    .blessing-card {
+        min-width: 120px;
+        padding: 20px;
+    }
+
+    .firework-button {
+        padding: 15px 30px;
+        font-size: 1.2rem;
+    }
+}
